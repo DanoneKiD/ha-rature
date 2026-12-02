@@ -105,6 +105,9 @@ export const TEXTES = {
 
     'erreur.adresse': 'Indiquez l’adresse de Home Assistant.',
     'erreur.injoignable': 'Aucun Home Assistant ne répond à cette adresse. Essayez l’adresse complète, avec http:// ou https://.',
+    'erreur.certificat': 'Le certificat HTTPS de cette adresse est refusé (chaîne incomplète, auto-signé ou expiré). Un navigateur peut l’accepter quand une app le refuse : derrière nginx, servez fullchain.pem.',
+    'erreur.introuvable': 'Adresse introuvable. Vérifiez qu’elle est bien écrite et que le téléphone a accès au réseau.',
+    'erreur.pasha': 'Quelque chose répond à cette adresse, mais pas Home Assistant ({message}). Un proxy ou un pare-feu bloque peut-être l’app.',
     'erreur.deconnecte': 'Home Assistant a refusé la connexion. Reconnectez-vous.',
     'erreur.reseau': 'Home Assistant ne répond pas. Vérifiez le réseau.',
     'erreur.interne': 'Quelque chose s’est mal passé : {message}',
@@ -259,6 +262,9 @@ export const TEXTES = {
 
     'erreur.adresse': 'Enter your Home Assistant address.',
     'erreur.injoignable': 'No Home Assistant answers at this address. Try the full address, with http:// or https://.',
+    'erreur.certificat': 'The HTTPS certificate at this address is rejected (incomplete chain, self-signed or expired). A browser may accept it when an app does not: behind nginx, serve fullchain.pem.',
+    'erreur.introuvable': 'Address not found. Check the spelling and that the phone is on the network.',
+    'erreur.pasha': 'Something answers at this address, but not Home Assistant ({message}). A proxy or firewall may be blocking the app.',
     'erreur.deconnecte': 'Home Assistant refused the connection. Please sign in again.',
     'erreur.reseau': 'Home Assistant is not answering. Check the network.',
     'erreur.interne': 'Something went wrong: {message}',
@@ -413,6 +419,9 @@ export const TEXTES = {
 
     'erreur.adresse': 'Gib die Adresse von Home Assistant ein.',
     'erreur.injoignable': 'Unter dieser Adresse antwortet kein Home Assistant. Versuche die vollständige Adresse mit http:// oder https://.',
+    'erreur.certificat': 'Das HTTPS-Zertifikat dieser Adresse wird abgelehnt (unvollständige Kette, selbstsigniert oder abgelaufen). Ein Browser akzeptiert es manchmal, eine App nicht: hinter nginx fullchain.pem ausliefern.',
+    'erreur.introuvable': 'Adresse nicht gefunden. Prüfe die Schreibweise und ob das Handy im Netz ist.',
+    'erreur.pasha': 'Unter dieser Adresse antwortet etwas, aber nicht Home Assistant ({message}). Vielleicht blockiert ein Proxy oder eine Firewall die App.',
     'erreur.deconnecte': 'Home Assistant hat die Verbindung abgelehnt. Bitte melde dich erneut an.',
     'erreur.reseau': 'Home Assistant antwortet nicht. Prüfe das Netzwerk.',
     'erreur.interne': 'Etwas ist schiefgelaufen: {message}',

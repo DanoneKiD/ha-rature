@@ -42,15 +42,27 @@ class ConnexionHA {
     var s = saisie.trim().replaceAll(RegExp(r'/+$'), '');
     if (s.isEmpty) throw ErreurHA('adresse', 'Indiquez l’adresse de Home Assistant.');
     final essais = s.contains('://') ? [s] : ['https://$s', if (_adresseLocale(s)) 'http://$s'];
+    ErreurHA? premiere;
     for (final url in essais) {
       try {
         final r = await _requete('GET', Uri.parse('$url/auth/providers'));
         if (r.statusCode == 200 && r.corps.contains('"providers"')) return url;
-      } catch (_) {
-        // essai suivant
+        premiere ??= ErreurHA('pasha', 'HTTP ${r.statusCode}');
+      } catch (e) {
+        // On garde la cause du premier essai (https) : c'est elle qu'il faut corriger.
+        premiere ??= _cause(e);
       }
     }
-    throw ErreurHA('injoignable', 'Aucun Home Assistant ne répond à cette adresse.');
+    throw premiere ?? ErreurHA('injoignable', 'Aucun Home Assistant ne répond à cette adresse.');
+  }
+
+  /// La raison d'un échec de `trouver`, pour la dire à l'utilisateur au lieu d'un message vague.
+  static ErreurHA _cause(Object e) {
+    if (e is ErreurHA && e.code == 'certificat') return e;
+    if (e is ErreurHA && e.message.contains('host lookup')) {
+      return ErreurHA('introuvable', 'Adresse introuvable.');
+    }
+    return ErreurHA('injoignable', 'Aucun Home Assistant ne répond à cette adresse.');
   }
 
   /// IP privée, `localhost`, nom de réseau local (`.local`, `.lan`...) ou sans point (`homeassistant:8123`).
@@ -199,6 +211,10 @@ Future<_Reponse> _requete(String methode, Uri uri,
     }
     final rep = await req.close().timeout(const Duration(seconds: 15));
     return _Reponse(rep.statusCode, await rep.transform(utf8.decoder).join());
+  } on HandshakeException catch (e) {
+    // Certificat refusé : chaîne incomplète (un navigateur va chercher l'intermédiaire, Dart non),
+    // auto-signé ou expiré.
+    throw ErreurHA('certificat', 'Certificat HTTPS refusé (${e.message}).');
   } on SocketException catch (e) {
     throw ErreurHA('reseau', 'Home Assistant injoignable (${e.message}).');
   } on TimeoutException {

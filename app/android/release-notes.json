@@ -1,5 +1,5 @@
 [
-  {"language":"fr-FR","text":"Ouvre la liste de courses par défaut. Ne vous déconnecte plus quand Home Assistant redémarre derrière Nabu Casa."},
-  {"language":"en-US","text":"Opens the shopping list by default. No longer logs you out when Home Assistant restarts behind Nabu Casa."},
-  {"language":"de-DE","text":"Öffnet standardmäßig die Einkaufsliste. Meldet dich nicht mehr ab, wenn Home Assistant hinter Nabu Casa neu startet."}
+  {"language":"fr-FR","text":"Quand la connexion à Home Assistant échoue, l’app en dit la raison : certificat HTTPS refusé, adresse introuvable, ou serveur qui n’est pas Home Assistant."},
+  {"language":"en-US","text":"When connecting to Home Assistant fails, the app now tells you why: HTTPS certificate rejected, address not found, or a server that is not Home Assistant."},
+  {"language":"de-DE","text":"Schlägt die Verbindung zu Home Assistant fehl, nennt die App jetzt den Grund: HTTPS-Zertifikat abgelehnt, Adresse nicht gefunden oder ein Server, der nicht Home Assistant ist."}
 ]

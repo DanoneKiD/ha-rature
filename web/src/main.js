@@ -57,7 +57,7 @@ function repasserEnDemo(message) {
 
 /** Erreur de la coquille (code) ou de la bibliothèque HA, dans la langue de l'interface. */
 function messageErreur(e) {
-  if (e?.code && e.code !== 'interne') return t(`erreur.${e.code}`);
+  if (e?.code && e.code !== 'interne') return t(`erreur.${e.code}`, { message: e.message ?? '' });
   return t('erreur.interne', { message: e?.message ?? String(e) });
 }
 
